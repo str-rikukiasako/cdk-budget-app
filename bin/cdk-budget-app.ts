@@ -1,9 +1,9 @@
 #!/usr/bin/env node
 import * as cdk from 'aws-cdk-lib/core';
-import { CdkBudgetAppStack } from '../lib/cdk-budget-app-stack';
+import { AwsCostNotifierStack } from '../lib/cdk-budget-app-stack';
 
 const app = new cdk.App();
-new CdkBudgetAppStack(app, 'CdkBudgetAppStack', {
+new AwsCostNotifierStack(app, 'AwsCostNotifierStack', {
   /* If you don't specify 'env', this stack will be environment-agnostic.
    * Account/Region-dependent features and context lookups will not work,
    * but a single synthesized template can be deployed anywhere. */
