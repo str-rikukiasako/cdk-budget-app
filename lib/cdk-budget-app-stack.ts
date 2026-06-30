@@ -7,20 +7,20 @@ export class CdkBudgetAppStack extends cdk.Stack {
     super(scope, id, props);
     
 
-    const emailaddress = 'rikukiasako@satori.co.jp'; // ここに通知を受け取りたいメールアドレスを指定してください
+    const emailaddress = 'rikukiasako@satori.co.jp'; // メアド指定
 
-    // 毎月10ドルの予算を設定
+    // 予算を設定
     new budgets.CfnBudget(this, 'MyMonthlyBudget', {
       budget: {
         budgetName: 'Monthly_Main_Budget',
         budgetType: 'COST',
-        timeUnit: 'MONTHLY',
+        timeUnit: 'WEEKLY',
         budgetLimit: {
-          amount: 10, // 10ドル
+          amount: 1000, // 1000ドル
           unit: 'USD',
         },
       },
-      // オプション：ここに通知設定（SNSやメール）を追加
+      // 通知設定
       notificationsWithSubscribers: [
         {
           notification: {
