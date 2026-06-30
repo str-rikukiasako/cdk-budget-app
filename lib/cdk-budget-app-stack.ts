@@ -1,16 +1,23 @@
-import * as cdk from 'aws-cdk-lib/core';
+import * as cdk from 'aws-cdk-lib';
+import * as budgets from 'aws-cdk-lib/aws-budgets';
 import { Construct } from 'constructs';
-// import * as sqs from 'aws-cdk-lib/aws-sqs';
 
 export class CdkBudgetAppStack extends cdk.Stack {
   constructor(scope: Construct, id: string, props?: cdk.StackProps) {
     super(scope, id, props);
 
-    // The code that defines your stack goes here
-
-    // example resource
-    // const queue = new sqs.Queue(this, 'CdkBudgetAppQueue', {
-    //   visibilityTimeout: cdk.Duration.seconds(300)
-    // });
+    // 毎月10ドルの予算を設定
+    new budgets.CfnBudget(this, 'MyMonthlyBudget', {
+      budget: {
+        budgetName: 'Monthly_Main_Budget',
+        budgetType: 'COST',
+        timeUnit: 'MONTHLY',
+        budgetLimit: {
+          amount: 10, // 10ドル
+          unit: 'USD',
+        },
+      },
+      // オプション：ここに通知設定（SNSやメール）を追加することもできます
+    });
   }
 }
