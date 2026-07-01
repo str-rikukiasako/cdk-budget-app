@@ -37,8 +37,8 @@ export class AwsCostNotifierStack extends cdk.Stack {
       role: lambdaRole,
       timeout: cdk.Duration.seconds(30), // API通信があるため少し長めに設定
       environment: {
-        FROM_ADDRESS: 'aws-alerts@yourdomain.com',
-        TO_ADDRESS: 'your-email@domain.com',
+        FROM_ADDRESS: 'rikukiasako@satori.co.jp',
+        TO_ADDRESS: 'rikukiasako@satori.co.jp',
       },
     });
 
@@ -52,7 +52,7 @@ export class AwsCostNotifierStack extends cdk.Stack {
     new scheduler.CfnSchedule(this, 'WeeklyCostSchedule', {
       flexibleTimeWindow: { mode: 'OFF' },
       scheduleExpression: 'cron(0 9 ? * WED *)', // 毎週水曜 9:00
-      scheduleExpressionTimezone: 'Asia/Tokyo',  // タイムゾーンを東京に指定可能！
+      scheduleExpressionTimezone: 'Asia/Tokyo',  // タイムゾーンを東京に指定可能
       target: {
         arn: costNotifierLambda.functionArn,
         roleArn: schedulerRole.roleArn,
